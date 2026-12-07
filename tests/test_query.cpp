@@ -247,6 +247,14 @@ TEST_SUITE("query match")
 			CHECK(entry.queryMatches == "");
 		}
 
+		SUBCASE("non-existent should count as empty")
+		{
+			Query query{ "nonexistent=" + Query::c_empty };
+			EntityEntry entry = query.testEntity(entity);
+			CHECK(entry.matched == true);
+			CHECK(entry.queryMatches == "nonexistent=\"\"");
+		}
+
 	}
 
 	TEST_CASE("match exact equals")

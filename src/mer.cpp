@@ -702,7 +702,9 @@ EntityEntry Query::testEntity(const Entity& entity, unsigned int index) const
     {
         if (!key.empty())
         {
-            if (const std::string& needle = keyStartsWith(entity, key); !needle.empty())
+            const std::string& needle = keyStartsWith(entity, key);
+
+            if (!needle.empty())
             {
                 if (value.empty())
                 {
@@ -717,6 +719,13 @@ EntityEntry Query::testEntity(const Entity& entity, unsigned int index) const
                     entry.matched = true;
                     return entry;
                 }
+            }
+
+            if (value == "%")
+            {
+                entry.queryMatches = key + "=\"\"";
+                entry.matched = true;
+                return entry;
             }
 
             break;

@@ -4,7 +4,7 @@ set(MER_PROJECT_NAME         "mer")
 set(MER_PROJECT_DESCRIPTION  "'Entity Report'-like search for an entire GoldSrc maps folder ")
 set(MER_AUTHOR_DOMAIN        "https://github.com/erty-gamedev/multi-entity-report")
 set(MER_AUTHOR_MAINTAINER    "erty.gamedev@gmail.com")
-set(MER_VERSION              "1.4.0")
+set(MER_VERSION              "1.5.0")
 set(MER_NAME_VERSION         "Multi Entity Report v${MER_VERSION}")
 
 add_compile_definitions(MER_NAME_VERSION="${MER_NAME_VERSION}")
