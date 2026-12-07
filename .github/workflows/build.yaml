@@ -1,0 +1,43 @@
+name: Build and release C++ app
+
+on:
+  release:
+    types: [published]
+  
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        build_type: [Release]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build and release Linux
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        cd ${{github.workspace}}
+        make release CPPFLAGS='-DMER_NAME_VERSION="Multi Entity Report ${{github.event.release.tag_name}}"'
+        cd bin
+        tar -czvf mer-linux-x86_64_${{github.event.release.tag_name}}.tar.gz mer
+        gh release upload ${{github.event.release.tag_name}} mer-linux-x86_64_${{github.event.release.tag_name}}.tar.gz
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+
+    - name: Build and release Win
+      if: matrix.os == 'windows-latest'
+      run: |
+        cd ${{github.workspace}}
+        make release CPPFLAGS='-DMER_NAME_VERSION="Multi Entity Report ${{github.event.release.tag_name}}"'
+        cd bin
+        tar -caf mer-win-x86_64_${{github.event.release.tag_name}}.zip mer.exe
+        gh release upload ${{github.event.release.tag_name}} mer-win-x86_64_${{github.event.release.tag_name}}.zip
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
