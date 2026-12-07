@@ -19,6 +19,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        submodules: 'true'
 
     - name: Build and release Linux
       if: matrix.os == 'ubuntu-latest'
