@@ -1,11 +1,12 @@
 sources = src/main.cpp src/mer.cpp src/utils.cpp
-headers = src/mer.h src/utils.h vendor/doctest/doctest/doctest.h vendors/logging/src/logging.h
+headers = src/mer.h src/utils.h
+includes = -Ivendor/doctest/doctest -Ivendor/logging/src
 
 release: $(sources) $(headers) bin
-	$(CXX) '$(CPPFLAGS)' $(sources) -std=c++20 -o bin/bte -O3
+	$(CXX) $(includes) '$(CPPFLAGS)' $(sources) -std=c++20 -o bin/mer -O3
 
 debug: $(sources) $(headers) bin
-	$(CXX) '$(CPPFLAGS)' $(sources) -std=c++20 -o bin/bte-debug -O0 -g
+	$(CXX) $(includes) '$(CPPFLAGS)' $(sources) -std=c++20 -o bin/mer-debug -O0 -g
 
 bin:
 	mkdir bin
